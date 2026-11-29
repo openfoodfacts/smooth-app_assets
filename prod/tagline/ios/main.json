@@ -1,12 +1,12 @@
 {
   "news": {
     "donation_campaign_2026": {
-      "count": 1312,
+      "count": 1317,
       "currency": "EUR",
       "end_date": "2027-01-31 23:59:59",
       "goal": 170000.0,
       "min_launches": 5,
-      "raised": 55395.51,
+      "raised": 55495.36,
       "start_date": "2025-10-25 00:00:00",
       "translations": {
         "ar": {
