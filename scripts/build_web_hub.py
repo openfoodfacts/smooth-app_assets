@@ -2126,6 +2126,467 @@ def build_scan_champion_html():
     return content
 
 
+AISLES_CONFIG = [
+    {
+        "id": "fruits_vegetables",
+        "icon": "🥬",
+        "labels": {
+            "en": "Fruits & Vegetables",
+            "fr": "Fruits & Légumes",
+            "de": "Obst & Gemüse",
+            "es": "Frutas y Verduras",
+            "it": "Frutta e Verdura",
+            "nl": "Groente & Fruit",
+            "pl": "Owoce i Warzywa",
+            "pt": "Frutas e Legumes",
+            "ro": "Fructe și Legume",
+            "cs": "Ovoce a zelenina",
+            "sk": "Ovocie a zelenina",
+            "hu": "Zöldség és gyümölcs",
+            "el": "Φρούτα & Λαχανικά",
+            "bg": "Плодове и зеленчуци",
+            "hr": "Voće i povrće",
+            "da": "Frugt & Grønt",
+            "sv": "Frukt & Grönt",
+            "fi": "Hedelmät & Vihannekset",
+            "no": "Frukt & Grønt",
+            "nb": "Frukt & Grønt",
+            "tr": "Meyve & Sebze",
+            "ca": "Fruita i Verdura"
+        }
+    },
+    {
+        "id": "bakery",
+        "icon": "🥖",
+        "labels": {
+            "en": "Bakery & Bread",
+            "fr": "Boulangerie & Pain",
+            "de": "Bäckerei & Brot",
+            "es": "Panadería",
+            "it": "Panetteria",
+            "nl": "Bakkerij & Brood",
+            "pl": "Pieczywo",
+            "pt": "Padaria",
+            "ro": "Brutărie",
+            "cs": "Pečivo",
+            "sk": "Pekáreň",
+            "hu": "Pékáru",
+            "el": "Αρτοποιείο",
+            "bg": "Хляб и печива",
+            "hr": "Pekara",
+            "da": "Bageri & Brød",
+            "sv": "Bageri & Bröd",
+            "fi": "Leipomo",
+            "no": "Bakeri & Brød",
+            "nb": "Bakeri & Brød",
+            "tr": "Fırın & Ekmek",
+            "ca": "Fleca i Pa"
+        }
+    },
+    {
+        "id": "dairy",
+        "icon": "🧀",
+        "labels": {
+            "en": "Dairy & Eggs",
+            "fr": "Produits laitiers & Œufs",
+            "de": "Milchprodukte & Eier",
+            "es": "Lácteos y Huevos",
+            "it": "Latticini e Uova",
+            "nl": "Zuivel & Eieren",
+            "pl": "Nabiał i Jaja",
+            "pt": "Laticínios e Ovos",
+            "ro": "Lactate și Ouă",
+            "cs": "Mléčné výrobky a vejce",
+            "sk": "Mliečne výrobky a vajcia",
+            "hu": "Tejtermékek és tojás",
+            "el": "Γαλακτοκομικά & Αυγά",
+            "bg": "Млечни продукти и яйца",
+            "hr": "Mliječni proizvodi i jaja",
+            "da": "Mejeri & Æg",
+            "sv": "Mejeri & Ägg",
+            "fi": "Maitotuotteet & Munat",
+            "no": "Meieri & Egg",
+            "nb": "Meieri & Egg",
+            "tr": "Süt Ürünleri & Yumurta",
+            "ca": "Làctics i Ous"
+        }
+    },
+    {
+        "id": "meat_seafood",
+        "icon": "🥩",
+        "labels": {
+            "en": "Meat & Seafood",
+            "fr": "Viandes & Poissons",
+            "de": "Fleisch & Fisch",
+            "es": "Carnes y Pescados",
+            "it": "Carne e Pesce",
+            "nl": "Vlees & Vis",
+            "pl": "Mięso i Ryby",
+            "pt": "Carne e Peixe",
+            "ro": "Carne și Pește",
+            "cs": "Maso a ryby",
+            "sk": "Mäso a ryby",
+            "hu": "Hús és hal",
+            "el": "Κρέας & Ψάρια",
+            "bg": "Месо и риба",
+            "hr": "Meso i riba",
+            "da": "Kød & Fisk",
+            "sv": "Kött & Fisk",
+            "fi": "Liha & Kala",
+            "no": "Kjøtt & Fisk",
+            "nb": "Kjøtt & Fisk",
+            "tr": "Et & Deniz Ürünleri",
+            "ca": "Carn i Peix"
+        }
+    },
+    {
+        "id": "meals_deli",
+        "icon": "🍕",
+        "labels": {
+            "en": "Meals & Deli",
+            "fr": "Plats cuisinés & Traiteur",
+            "de": "Fertiggerichte & Feinkost",
+            "es": "Platos preparados",
+            "it": "Piatti pronti e Gastronomia",
+            "nl": "Maaltijden & Deli",
+            "pl": "Dania gotowe",
+            "pt": "Refeições prontas",
+            "ro": "Mâncăruri gata preparate",
+            "cs": "Hotová jídla",
+            "sk": "Hotové jedlá",
+            "hu": "Készételek",
+            "el": "Έτοιμα γεύματα",
+            "bg": "Готови ястия",
+            "hr": "Gotova jela",
+            "da": "Færdigretter",
+            "sv": "Färdigmat",
+            "fi": "Valmisruoat",
+            "no": "Ferdigmat",
+            "nb": "Ferdigmat",
+            "tr": "Hazır Yemekler",
+            "ca": "Plats preparats"
+        }
+    },
+    {
+        "id": "frozen",
+        "icon": "❄️",
+        "labels": {
+            "en": "Frozen Foods",
+            "fr": "Surgelés",
+            "de": "Tiefkühlkost",
+            "es": "Congelados",
+            "it": "Surgelati",
+            "nl": "Diepvries",
+            "pl": "Mrożonki",
+            "pt": "Congelados",
+            "ro": "Congelate",
+            "cs": "Mražené potraviny",
+            "sk": "Mrazené potraviny",
+            "hu": "Fagyasztott élelmiszerek",
+            "el": "Κατεψυγμένα",
+            "bg": "Замразени храни",
+            "hr": "Smrznuta hrana",
+            "da": "Frost",
+            "sv": "Fryst",
+            "fi": "Pakasteet",
+            "no": "Fryst",
+            "nb": "Fryst",
+            "tr": "Dondurulmuş Gıdalar",
+            "ca": "Congelats"
+        }
+    },
+    {
+        "id": "grains_pasta",
+        "icon": "🍝",
+        "labels": {
+            "en": "Pasta, Rice & Grains",
+            "fr": "Pâtes, Riz & Céréales",
+            "de": "Nudeln, Reis & Getreide",
+            "es": "Pasta, Arroz y Cereales",
+            "it": "Pasta, Riso e Cereali",
+            "nl": "Pasta, Rijst & Granen",
+            "pl": "Makarony, Ryż i Kasze",
+            "pt": "Massas, Arroz e Cereais",
+            "ro": "Paste, Orez și Cereale",
+            "cs": "Těstoviny, rýže a obiloviny",
+            "sk": "Cestoviny, ryža a obilniny",
+            "hu": "Tészta, rizs és gabonák",
+            "el": "Ζυμαρικά, Ρύζι & Δημητριακά",
+            "bg": "Паста, ориз и зърнени",
+            "hr": "Tjestenina, riža i žitarice",
+            "da": "Pasta, Ris & Korn",
+            "sv": "Pasta, Ris & Spannmål",
+            "fi": "Pasta, Riisi & Viljat",
+            "no": "Pasta, Ris & Korn",
+            "nb": "Pasta, Ris & Korn",
+            "tr": "Makarna, Pirinç & Tahıllar",
+            "ca": "Pasta, Arròs i Cereals"
+        }
+    },
+    {
+        "id": "breakfast",
+        "icon": "🥣",
+        "labels": {
+            "en": "Breakfast & Spreads",
+            "fr": "Petit-déjeuner & Pâtes à tartiner",
+            "de": "Frühstück & Aufstriche",
+            "es": "Desayuno y Untables",
+            "it": "Colazione e Creme spalmabili",
+            "nl": "Ontbijt & Broodbeleg",
+            "pl": "Śniadanie i Smarowidła",
+            "pt": "Pequeno-almoço e Cremes",
+            "ro": "Mic dejun și Tartinabile",
+            "cs": "Snídaně a pomazánky",
+            "sk": "Raňajky a nátierky",
+            "hu": "Reggeli és krémek",
+            "el": "Πρωινό & Αλείμματα",
+            "bg": "Закуска и пастети",
+            "hr": "Doručak i namazi",
+            "da": "Morgenmad & Pålæg",
+            "sv": "Frukost & Pålägg",
+            "fi": "Aamiainen & Levitteet",
+            "no": "Frokost & Pålegg",
+            "nb": "Frokost & Pålegg",
+            "tr": "Kahvaltılık & Ezmeler",
+            "ca": "Esmorzar i Cremes"
+        }
+    },
+    {
+        "id": "snacks_sweets",
+        "icon": "🍫",
+        "labels": {
+            "en": "Snacks & Sweets",
+            "fr": "Snacks & Sucreries",
+            "de": "Snacks & Süßigkeiten",
+            "es": "Snacks y Dulces",
+            "it": "Snack e Dolci",
+            "nl": "Snacks & Zoetwaren",
+            "pl": "Przekąski i Słodycze",
+            "pt": "Snacks e Doces",
+            "ro": "Gustări și Dulciuri",
+            "cs": "Snacky a sladkosti",
+            "sk": "Snacky a sladkosti",
+            "hu": "Snackek és édességek",
+            "el": "Σνακ & Γλυκά",
+            "bg": "Снаксове и сладкиши",
+            "hr": "Grickalice i slatkiši",
+            "da": "Snacks & Søde sager",
+            "sv": "Snacks & Sötsaker",
+            "fi": "Välipalat & Makeiset",
+            "no": "Snacks & Søtsaker",
+            "nb": "Snacks & Søtsaker",
+            "tr": "Atıştırmalık & Tatlılar",
+            "ca": "Snacks i Dolços"
+        }
+    },
+    {
+        "id": "condiments_oils",
+        "icon": "🧂",
+        "labels": {
+            "en": "Condiments, Oils & Sauces",
+            "fr": "Condiments, Huiles & Sauces",
+            "de": "Soßen, Öle & Gewürze",
+            "es": "Condimentos, Aceites y Salsas",
+            "it": "Condimenti, Oli e Salse",
+            "nl": "Sauzen, Oliën & Kruiden",
+            "pl": "Sosy, Oleje i Przyprawy",
+            "pt": "Condimentos, Óleos e Molhos",
+            "ro": "Condimente, Uleiuri și Sosuri",
+            "cs": "Omáčky, oleje a koření",
+            "sk": "Omáčky, oleje a koreniny",
+            "hu": "Szószok, olajok és fűszerek",
+            "el": "Σάλτσες, Έλαια & Μπαχαρικά",
+            "bg": "Сосове, масла и подправки",
+            "hr": "Umaci, ulja i začini",
+            "da": "Saucer, Olie & Krydderier",
+            "sv": "Såser, Oljor & Kryddor",
+            "fi": "Kastikkeet, Öljyt & Mausteet",
+            "no": "Sauser, Oljer & Krydder",
+            "nb": "Sauser, Oljer & Krydder",
+            "tr": "Soslar, Yağlar & Baharatlar",
+            "ca": "Condiments, Olis i Salses"
+        }
+    },
+    {
+        "id": "beverages",
+        "icon": "🥤",
+        "labels": {
+            "en": "Beverages",
+            "fr": "Boissons",
+            "de": "Getränke",
+            "es": "Bebidas",
+            "it": "Bevande",
+            "nl": "Dranken",
+            "pl": "Napoje",
+            "pt": "Bebidas",
+            "ro": "Băuturi",
+            "cs": "Nápoje",
+            "sk": "Nápoje",
+            "hu": "Italok",
+            "el": "Ποτά & Ροφήματα",
+            "bg": "Напитки",
+            "hr": "Pića",
+            "da": "Drikkevarer",
+            "sv": "Drycker",
+            "fi": "Juomat",
+            "no": "Drikke",
+            "nb": "Drikke",
+            "tr": "İçecekler",
+            "ca": "Begudes"
+        }
+    },
+    {
+        "id": "other",
+        "icon": "📦",
+        "labels": {
+            "en": "Other",
+            "fr": "Autres",
+            "de": "Sonstiges",
+            "es": "Otros",
+            "it": "Altro",
+            "nl": "Overig",
+            "pl": "Inne",
+            "pt": "Outros",
+            "ro": "Altele",
+            "cs": "Ostatní",
+            "sk": "Ostatné",
+            "hu": "Egyéb",
+            "el": "Άλλα",
+            "bg": "Други",
+            "hr": "Ostalo",
+            "da": "Andet",
+            "sv": "Övrigt",
+            "fi": "Muut",
+            "no": "Annet",
+            "nb": "Annet",
+            "tr": "Diğer",
+            "ca": "Altres"
+        }
+    }
+]
+
+AISLE_RULES = [
+    ("beverages", {"en:beverages-and-beverages-preparations", "en:beverages", "en:plant-based-beverages", "en:alcoholic-beverages", "en:non-alcoholic-beverages", "en:fruit-based-beverages", "en:juices-and-nectars", "en:beverage-preparations"}),
+    ("frozen", {"en:frozen-foods", "en:ice-creams-and-sorbets"}),
+    ("dairy", {"en:dairies", "en:dairy-substitutes", "en:eggs-and-their-products", "en:cheeses", "en:fermented-milk-products", "en:dairy-desserts"}),
+    ("meat_seafood", {"en:meats-and-their-products", "en:seafood", "en:meat-alternatives", "en:fishes-and-their-products", "en:fish-and-meat-and-eggs"}),
+    ("bakery", {"en:breads", "en:viennoiseries", "en:crispbreads", "en:rusks", "en:breads-and-buns", "en:baker-s-yeast"}),
+    ("breakfast", {"en:breakfasts", "en:breakfast-cereals", "en:spreads", "en:jams", "en:honeys", "en:crepes-and-pancakes"}),
+    ("snacks_sweets", {"en:snacks", "en:sweet-snacks", "en:salty-snacks", "en:biscuits-and-cakes", "en:biscuits-and-crackers", "en:confectioneries", "en:cocoa-and-its-products", "en:desserts", "en:chips-and-fries", "en:sweet-pies"}),
+    ("meals_deli", {"en:meals", "en:pizzas-pies-and-quiches", "en:sandwiches", "en:soups", "en:breaded-products", "en:pizzas"}),
+    ("condiments_oils", {"en:condiments", "en:sauces", "en:fats", "en:broths", "en:spices", "en:herbs", "en:salts", "en:oils-and-fats", "en:pickles", "en:olives"}),
+    ("grains_pasta", {"en:cereals-and-potatoes", "en:cereals-and-their-products", "en:pastas", "en:pastas-and-dumplings", "en:rices", "en:flours", "en:potatoes-and-their-products"}),
+    ("fruits_vegetables", {"en:fruits-and-vegetables-based-foods", "en:fruit-based-foods", "en:vegetables-based-foods", "en:fruits", "en:vegetables", "en:legumes-and-their-products", "en:nuts-and-their-products", "en:seeds", "en:sauerkrauts", "en:prepared-vegetables", "en:canned-plant-based-foods", "en:pumpkins"}),
+]
+
+EXPLICIT_AISLE_OVERRIDES = {
+    "en:fennel": "fruits_vegetables",
+    "en:fruits-based-foods": "fruits_vegetables",
+    "en:Boudins": "meat_seafood",
+    "en:Bratwurst": "meat_seafood",
+    "en:Budapesti téliszalámi": "meat_seafood",
+    "en:Csabai kolbász": "meat_seafood",
+    "en:Greußener Salami": "meat_seafood",
+    "en:Merguez": "meat_seafood",
+    "en:Mortadella Bologna": "meat_seafood",
+    "en:chorizo": "meat_seafood",
+    "en:stuffing": "meat_seafood",
+    "en:Caciocavallo Silano": "dairy",
+    "en:Filmjölk med frukt": "dairy",
+    "en:Raclette de Savoie": "dairy",
+    "en:Telemea de Ibăneşti": "dairy",
+    "en:semi-cured-cheese": "dairy",
+    "en:Κεφαλογραβιέρα": "dairy",
+    "en:Данбо": "dairy",
+    "es:rulo-de-cabra": "dairy",
+    "en:Calzone": "meals_deli",
+    "en:Calzones au fromage": "meals_deli",
+    "en:Calzones au jambon": "meals_deli",
+    "en:Calzones au poulet": "meals_deli",
+    "en:Calzones jambon fromage": "meals_deli",
+    "en:Calzones peperoni": "meals_deli",
+    "en:Panini au poulet": "meals_deli",
+    "en:Gâches": "bakery",
+    "en:Pains multicéréales": "bakery",
+    "en:yeast": "bakery",
+    "en:baker-s-yeast-compressed": "bakery",
+    "en:Compotes pommes cerise": "snacks_sweets",
+    "en:Compotes sans sucres": "snacks_sweets",
+    "en:Nürnberger Lebkuchen": "snacks_sweets",
+    "en:Sablés au beurre": "snacks_sweets",
+    "en:chewing-gum": "snacks_sweets",
+    "en:frozen-dessert-puff-pastry": "frozen",
+    "en:Croquettes de pommes de terre surgelées": "frozen",
+    "en:Infusiones relajantes": "beverages",
+    "en:instant-cocoa-or-chocolate-beverage-with-sugar-fortified-with-vitamins-and-chemical-elements-ready-to-drink-reconstituted-with-standard-semi-skimm": "beverages",
+    "hr:vino-marsala": "beverages",
+    "en:Thym de Provence": "condiments_oils",
+    "en:Veganes Zwiebelschmalz": "condiments_oils",
+    "en:sauces-and-condiments-variety-packs": "condiments_oils",
+    "en:spice-mix": "condiments_oils",
+    "fr:sauces-puttanesca": "condiments_oils",
+}
+
+
+def build_aisles_js():
+    """Generate aisles.js mapping campaign categories to supermarket aisles."""
+    categories_path = os.path.join(BASE_DIR, 'data', 'categories.json')
+    countries_path = os.path.join(BASE_DIR, 'data', 'countries_data.json')
+
+    cats = {}
+    if os.path.exists(categories_path):
+        with open(categories_path, 'r', encoding='utf-8') as f:
+            cats = json.load(f)
+
+    c_tags = set()
+    if os.path.exists(countries_path):
+        with open(countries_path, 'r', encoding='utf-8') as f:
+            countries = json.load(f)
+        for c in countries.values():
+            for item in c.get('categories', []):
+                tag = item.get('category_tag')
+                if tag:
+                    c_tags.add(tag)
+
+    ancestor_cache = {}
+
+    def get_ancestors(tag):
+        if tag in ancestor_cache:
+            return ancestor_cache[tag]
+        visited = set()
+        stack = [tag]
+        ancs = set()
+        while stack:
+            curr = stack.pop()
+            if curr in visited:
+                continue
+            visited.add(curr)
+            ancs.add(curr)
+            for p in cats.get(curr, {}).get('parents', []):
+                if p not in visited:
+                    stack.append(p)
+        ancestor_cache[tag] = ancs
+        return ancs
+
+    category_aisles = {}
+    for tag in sorted(c_tags):
+        if tag in EXPLICIT_AISLE_OVERRIDES:
+            category_aisles[tag] = EXPLICIT_AISLE_OVERRIDES[tag]
+            continue
+        ancs = get_ancestors(tag)
+        matched = 'other'
+        for aisle_id, triggers in AISLE_RULES:
+            if ancs & triggers:
+                matched = aisle_id
+                break
+        category_aisles[tag] = matched
+
+    return (
+        "window.AISLES_CONFIG = " + json.dumps(AISLES_CONFIG, ensure_ascii=False) + ";\n"
+        "window.CATEGORY_AISLES = " + json.dumps(category_aisles, ensure_ascii=False) + ";\n"
+    )
+
+
 def main():
     print("Building Scan Champion and Data Detective web hubs...")
 
@@ -2159,7 +2620,18 @@ def main():
             f.write(redirect_html.strip() + '\n')
         print(f"Generated legacy redirect {dst}")
 
-    # 4. Update Scan Champion with Data Detective switch link
+    # 4. Update Scan Champion with Data Detective switch link and aisles.js
+    aisles_js = build_aisles_js()
+    aisles_dest_files = [
+        os.path.join(BASE_DIR, 'photos-for-impact', 'aisles.js'),
+        os.path.join(BASE_DIR, 'release-website', 'photos-for-impact', 'aisles.js')
+    ]
+    for dest in aisles_dest_files:
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        with open(dest, 'w', encoding='utf-8') as f:
+            f.write(aisles_js)
+        print(f"Generated {dest} successfully!")
+
     scan_html = build_scan_champion_html()
     scan_dest_files = [
         os.path.join(BASE_DIR, 'photos-for-impact', 'index.html'),
